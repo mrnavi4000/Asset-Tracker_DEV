@@ -1,0 +1,65 @@
+
+Nucbox
+ssh sxm-assets@192.168.200.4
+
+ssh -L 8123:192.168.122.162:8123 sxm-assets@192.168.200.4
+
+
+Open web bowser (Switch)
+ssh -L 18080:10.50.0.118:80 sxm-assets@192.168.200.4
+
+
+
+For Ubuntu and home assitant
+ssh -L 8123:192.168.122.47:8123 xamadmin@192.168.200.4
+
+Laptop
+ssh xamadmin@192.168.200.4
+
+
+
+For Switch
+ssh -L 18080:10.50.0.118:80 xamadmin@192.168.200.4
+
+
+
+scp C:/PoC/OTA/Waveshrea_P4_Dev_Module/sxm_idf_p4_module_dev_kit_ble_hosted_v1.2.1.bin sxm-assets@192.168.200.4:~/ota/
+mosquitto_pub -h 10.50.0.1 \
+  -t ble_readers/p4_OEM_reader_E1FF09/ota \
+  -m "http://10.50.0.1:8000/sxm_idf_p4_module_dev_kit_ble_hosted_v1.2.5.bin"
+
+
+
+mosquitto_pub -h 10.50.0.1 -t ble_readers/p4_OEM_reader_E32B3A/ota -m "http://10.50.0.1:8000/sxm_idf_p4_wifi6_poe_eth_v1.2.5.bin"
+OTA_URL="http://10.50.0.1:8000/sxm_idf_p4_wifi6_poe_eth_v1.2.5.bin"
+
+mosquitto_sub -h 10.50.0.1 -W 2 -v -t 'ble_readers/+/availability' \
+| awk '$2=="online"{split($1,a,"/"); print a[2]}' \
+| sort -u \
+| while read -r reader; do
+    if [ "$reader" = "p4_OEM_reader_E1FF09" ]; then
+      echo "SKIP $reader (module-dev-kit)"
+      continue
+    fi
+    echo "PUSH $reader -> $OTA_URL"
+    mosquitto_pub -h 10.50.0.1 -t "ble_readers/$reader/ota" -m "$OTA_URL"
+  done
+
+
+
+
+
+"C:\PoC\OTA\Waveshare_P4_WIFI6_POE_ETH\sxm_idf_p4_wifi6_poe_eth_v1.2.5.bin"
+
+
+http://localhost:18080/login.cgi
+For Ubuntu and home assitant
+ssh -L 8123:192.168.122.47:8123 xamadmin@192.168.200.4
+Open web browser
+
+
+if (!(Test-Path "$env:USERPROFILE\.ssh\id_ed25519.pub")) { ssh-keygen -t ed25519 -N "" -f "$env:USERPROFILE\.ssh\id_ed25519" }; Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | ssh sxm-assets@192.168.200.4 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys'
+
+echo "$USER ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/99-$USER-nopasswd >/dev/null
+
+sudo rm -f /etc/sudoers.d/99-$USER-nopasswd

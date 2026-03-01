@@ -1,0 +1,8 @@
+type: custom:auto-entities
+card:
+  type: map
+  hours_to_show: 24
+filter:
+  include:
+    - entity_id: device_tracker.reader_*
+    - entity_id: device_tracker.asset_*

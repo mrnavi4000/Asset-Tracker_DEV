@@ -1,0 +1,56 @@
+mqtt:
+  host: 10.50.0.1
+  port: 1883
+  username: ""
+  password: ""
+  keepalive: 60
+
+home_assistant:
+  discovery_prefix: homeassistant
+  # fixed_home = keep all configured readers visible as map markers
+  # availability = tie reader marker to ble_readers/<reader>/availability
+  reader_state_mode: fixed_home
+
+topics:
+  sightings: ble_readers/+/+/state
+  reader_availability_template: ble_readers/{reader_id}/availability
+  reader_presence_topic_template: xam/readers/{reader_id}/presence
+  reader_location_topic_template: xam/readers/{reader_id}/location
+  asset_presence_topic_template: xam/assets/{asset_id}/presence
+  asset_location_topic_template: xam/assets/{asset_id}/location
+
+algorithm:
+  max_sighting_age_sec: 20
+  stale_asset_not_home_sec: 45
+  top_readers: 4
+  min_rssi: -100
+  max_rssi: -20
+
+  # Stability tuning
+  min_publish_interval_sec: 2.0
+  smoothing_alpha: 0.35
+  min_move_to_republish_m: 1.5
+  min_readers_for_publish: 1
+  single_reader_rssi_floor: -72
+  max_gps_accuracy: 15
+
+filtering:
+  # true = publish reader device_tracker entities into HA
+  publish_readers: true
+  # true = publish beacon/asset entities into HA
+  publish_assets: true
+  # allow_all or allowlist_only
+  allow_mode: allowlist_only
+  # Relative paths resolve from this config file directory.
+  allowlist_file: allowlist_tokens.csv
+  # Optional fast pre-filter (examples: ["XAM", "BEACON"])
+  allow_prefixes: []
+  # Exact IDs to always block from HA publishing
+  deny_exact:
+    - Camera
+    - zm
+
+web_admin:
+  enabled: true
+  host: 0.0.0.0
+  port: 8099

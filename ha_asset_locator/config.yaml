@@ -1,0 +1,46 @@
+mqtt:
+  host: 10.50.0.1
+  port: 1883
+  username: ""
+  password: ""
+  keepalive: 60
+
+home_assistant:
+  discovery_prefix: homeassistant
+  reader_state_mode: fixed_home
+
+topics:
+  sightings: ble_readers/+/+/state
+  reader_availability_template: ble_readers/{reader_id}/availability
+  reader_presence_topic_template: xam/readers/{reader_id}/presence
+  reader_location_topic_template: xam/readers/{reader_id}/location
+  asset_presence_topic_template: xam/assets/{asset_id}/presence
+  asset_location_topic_template: xam/assets/{asset_id}/location
+
+algorithm:
+  max_sighting_age_sec: 20
+  stale_asset_not_home_sec: 45
+  top_readers: 4
+  min_rssi: -100
+  max_rssi: -20
+  min_publish_interval_sec: 2.0
+  smoothing_alpha: 0.35
+  min_move_to_republish_m: 1.5
+  min_readers_for_publish: 1
+  single_reader_rssi_floor: -72
+  max_gps_accuracy: 15
+
+filtering:
+  publish_readers: true
+  publish_assets: true
+  allow_mode: allowlist_only
+  allowlist_file: allowlist_tokens.csv
+  allow_prefixes: []
+  deny_exact:
+    - Camera
+    - zm
+
+web_admin:
+  enabled: true
+  host: 0.0.0.0
+  port: 8099

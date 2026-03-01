@@ -1,0 +1,30 @@
+origin:
+  label: Ubuntu laptop (Google Maps)
+  lat: 42.6366667
+  lon: -83.3844444
+
+readers:
+  p4_OEM_reader_E30207:
+    label: Reader E30207
+    ip: 10.50.0.122
+    mac: 30:ed:a0:e3:02:07
+    lat: 42.4924037
+    lon: -83.4350679
+  p4_OEM_reader_E32B3A:
+    label: Reader E32B3A
+    ip: 10.50.0.102
+    mac: 30:ed:a0:e3:2b:3a
+    lat: 42.4921803
+    lon: -83.4353607
+  p4_OEM_reader_E3022F:
+    label: Reader E3022F
+    ip: 10.50.0.61
+    mac: 30:ed:a0:e3:02:2f
+    lat: 42.4922909
+    lon: -83.4348413
+  p4_OEM_reader_E30208:
+    label: Reader E30208
+    ip: 10.50.0.123
+    mac: 30:ed:a0:e3:02:08
+    lat: 42.4921966
+    lon: -83.4350196
